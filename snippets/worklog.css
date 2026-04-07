@@ -1,0 +1,435 @@
+@import url('https://fonts.cdnfonts.com/css/geist');
+
+/* ============================================
+   WORKLOG STYLES — Nord Frost
+   ============================================ */
+
+.worklog-page {
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+
+  /* Polar Night */
+  --wl-nord0: #2e3440;
+  --wl-nord1: #3b4252;
+  --wl-nord2: #434c5e;
+  --wl-nord3: #4c566a;
+  /* Snow Storm */
+  --wl-nord4: #d8dee9;
+  --wl-nord5: #e5e9f0;
+  --wl-nord6: #eceff4;
+  /* Frost */
+  --wl-nord7: #8fbcbb;
+  --wl-nord8: #88c0d0;
+  --wl-nord9: #81a1c1;
+  --wl-nord10: #5e81ac;
+  /* Aurora */
+  --wl-yellow: #ebcb8b;
+  --wl-red: #bf616a;
+
+  --wl-frost: var(--wl-nord8);
+  --wl-frost-bright: var(--wl-nord7);
+  --wl-frost-glow: rgba(136, 192, 208, 0.7);
+  --wl-text: var(--wl-nord5);
+  --wl-text-dim: var(--wl-nord4);
+
+  position: relative;
+}
+
+.worklog-page .callout[data-callout="worklog-data"] { display: none !important; }
+.worklog-page h1 { display: none; }
+.worklog-page h2 {
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 24px;
+  margin-bottom: 8px;
+  border: none;
+}
+
+/* ============================================
+   STEMPEL-BUTTONS
+   ============================================ */
+.worklog-page p:has(.mb-button) {
+  text-align: center;
+  margin: 24px 0 32px 0;
+}
+.worklog-page .mb-button {
+  display: inline-block;
+  margin: 0 8px;
+}
+.worklog-page .mb-button button {
+  padding: 22px 48px !important;
+  font-size: 1.2em !important;
+  font-weight: 600 !important;
+  border-radius: 14px !important;
+  min-width: 280px;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.15s;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+}
+.worklog-page .mb-button button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+/* ============================================
+   HERO CARD
+   ============================================ */
+.worklog-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #1e2330 0%, #2a3142 100%);
+  color: var(--wl-text);
+  border: 2px solid rgba(136, 192, 208, 0.3);
+  border-radius: 14px;
+  padding: 26px 30px;
+  margin: 16px 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4),
+              inset 0 1px 0 rgba(216, 222, 233, 0.12);
+  overflow: visible;
+}
+.worklog-hero-label {
+  font-size: 0.8em;
+  color: var(--wl-frost);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+.worklog-hero-value {
+  position: relative;
+  display: inline-block;
+  font-size: 2.8em;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+.worklog-hero-value::before {
+  content: "";
+  position: absolute;
+  inset: -20% -30%;
+  background: radial-gradient(ellipse at center,
+    rgba(143, 188, 187, 0.25) 0%,
+    rgba(136, 192, 208, 0.08) 40%,
+    transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+.worklog-hero-date {
+  font-size: 0.95em;
+  color: rgba(216, 222, 233, 0.7);
+  text-align: right;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+/* Pause-Icon (wenn KEIN Eintrag läuft) */
+.worklog-page .worklog-hero:not(.running) .worklog-hero-pause {
+  display: inline-block;
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-size: 1.3em;
+  color: rgba(216, 222, 233, 0.4);
+  animation: worklog-pause-breathe 4s ease-in-out infinite;
+}
+.worklog-page .worklog-hero.running .worklog-hero-pause { display: none; }
+@keyframes worklog-pause-breathe {
+  0%, 100% { opacity: 0.3; text-shadow: 0 0 4px rgba(136, 192, 208, 0.2); }
+  50% { opacity: 0.7; text-shadow: 0 0 10px rgba(136, 192, 208, 0.5); }
+}
+
+/* ============================================
+   ATMENDE BORDER (wenn Eintrag läuft)
+   ============================================ */
+@keyframes worklog-border-breathe {
+  0%, 100% {
+    border-color: rgba(136, 192, 208, 0.6);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(216, 222, 233, 0.12),
+                inset 0 0 12px rgba(136, 192, 208, 0.15);
+  }
+  50% {
+    border-color: rgba(143, 188, 187, 1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(216, 222, 233, 0.18),
+                inset 0 0 24px rgba(143, 188, 187, 0.35);
+  }
+}
+@keyframes worklog-glow-breathe {
+  0%, 100% {
+    opacity: 0.5;
+    border-color: rgba(136, 192, 208, 0.6);
+    box-shadow: 0 0 12px 2px rgba(136, 192, 208, 0.6),
+                0 0 24px 4px rgba(136, 192, 208, 0.4);
+  }
+  50% {
+    opacity: 1;
+    border-color: rgba(143, 188, 187, 1);
+    box-shadow: 0 0 24px 4px rgba(143, 188, 187, 1),
+                0 0 48px 12px rgba(136, 192, 208, 0.75),
+                0 0 80px 20px rgba(136, 192, 208, 0.4);
+  }
+}
+.worklog-hero.running {
+  animation: worklog-border-breathe 5s ease-in-out infinite;
+}
+.worklog-hero.running::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 14px;
+  border: 2px solid rgba(136, 192, 208, 0.6);
+  pointer-events: none;
+  animation: worklog-glow-breathe 5s ease-in-out infinite;
+  z-index: -1;
+}
+@keyframes worklog-dot-pulse {
+  0%, 100% { opacity: 0.55; text-shadow: 0 0 4px rgba(136, 192, 208, 0.6); }
+  50% { opacity: 1; text-shadow: 0 0 14px rgba(143, 188, 187, 1), 0 0 24px rgba(136, 192, 208, 0.8); }
+}
+.worklog-hero.running::after {
+  content: "●";
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 1.5em;
+  color: var(--wl-frost-bright);
+  animation: worklog-dot-pulse 4s ease-in-out infinite;
+}
+
+/* ============================================
+   STAT CARDS (Diablo-Style)
+   ============================================ */
+.worklog-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0 20px 0;
+}
+.worklog-card {
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(136, 192, 208, 0.06) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(59, 66, 82, 0.5) 0%, rgba(46, 52, 64, 0.7) 100%);
+  border: 1px solid rgba(136, 192, 208, 0.2);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin: 8px 0;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3),
+              inset 0 1px 0 rgba(216, 222, 233, 0.18),
+              inset 0 0 24px rgba(136, 192, 208, 0.06),
+              inset 0 -2px 8px rgba(0, 0, 0, 0.3);
+}
+.worklog-stat-label {
+  font-size: 0.75em;
+  color: var(--wl-frost);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  opacity: 0.9;
+}
+.worklog-stat-value {
+  position: relative;
+  display: inline-block;
+  font-size: 1.8em;
+  font-weight: 700;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+  color: var(--wl-text);
+}
+.worklog-stat-value::before {
+  content: "";
+  position: absolute;
+  inset: -20% -30%;
+  background: radial-gradient(ellipse at center,
+    rgba(136, 192, 208, 0.18) 0%,
+    rgba(136, 192, 208, 0.05) 40%,
+    transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ============================================
+   TABELLE
+   ============================================ */
+.worklog-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4px;
+}
+.worklog-table th {
+  text-align: left;
+  font-size: 0.72em;
+  color: var(--wl-frost);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(136, 192, 208, 0.25);
+  opacity: 0.9;
+}
+.worklog-table td {
+  padding: 14px;
+  border-bottom: 1px solid rgba(136, 192, 208, 0.08);
+  font-size: 0.95em;
+  color: var(--wl-text-dim);
+}
+.worklog-table tbody tr:last-child td { border-bottom: none; }
+.worklog-table tbody tr:hover td {
+  background: rgba(136, 192, 208, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(136, 192, 208, 0.25),
+              inset 0 0 14px rgba(136, 192, 208, 0.08);
+}
+.worklog-table .duration {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--wl-text);
+}
+.worklog-table .running {
+  color: var(--wl-frost-bright);
+  font-style: italic;
+  text-shadow: 0 0 8px rgba(136, 192, 208, 0.5);
+}
+
+/* ============================================
+   ACTION BUTTONS
+   ============================================ */
+.worklog-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+.worklog-actions button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.05em;
+  padding: 6px 8px;
+  margin-left: 2px;
+  border-radius: 6px;
+  opacity: 0.4;
+  transition: all 0.15s;
+}
+.worklog-table tr:hover .worklog-actions button { opacity: 0.85; }
+.worklog-actions button:hover {
+  opacity: 1 !important;
+  background: rgba(136, 192, 208, 0.18);
+}
+
+/* ============================================
+   NEUER EINTRAG BUTTON
+   ============================================ */
+.worklog-add-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin: 16px 0 4px 0;
+}
+.worklog-add-btn {
+  background: rgba(136, 192, 208, 0.08);
+  border: 1px solid rgba(136, 192, 208, 0.35);
+  color: var(--wl-frost);
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 0.9em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.worklog-add-btn:hover {
+  background: rgba(136, 192, 208, 0.18);
+  border-color: var(--wl-frost-bright);
+  box-shadow: 0 0 14px rgba(136, 192, 208, 0.35);
+}
+
+/* ============================================
+   DIVIDERS
+   ============================================ */
+.worklog-divider {
+  position: relative;
+  height: 1px;
+  margin: 28px 8px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(136, 192, 208, 0.35) 50%,
+    transparent 100%);
+  overflow: visible;
+}
+.worklog-divider::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(143, 188, 187, 0.9) 50%,
+    transparent 100%);
+  filter: blur(1px);
+  box-shadow: 0 0 12px rgba(136, 192, 208, 0.7);
+  animation: worklog-divider-travel 6s linear infinite;
+}
+@keyframes worklog-divider-travel {
+  0%   { left: -60px; }
+  100% { left: 100%; }
+}
+
+/* ============================================
+   SECTION HEADING
+   ============================================ */
+.worklog-section-heading {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  color: var(--wl-frost);
+  opacity: 0.75;
+  margin: 0 0 10px 4px;
+  padding-bottom: 6px;
+  position: relative;
+}
+.worklog-section-heading::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    rgba(136, 192, 208, 0.45) 0%,
+    rgba(136, 192, 208, 0.15) 40%,
+    transparent 100%);
+}
+
+/* ============================================
+   HISTORIE
+   ============================================ */
+.worklog-history summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95em;
+  padding: 6px 0;
+  list-style: none;
+  color: var(--wl-frost);
+  opacity: 0.85;
+}
+.worklog-history summary::-webkit-details-marker { display: none; }
+.worklog-history summary:hover { opacity: 1; }
+.worklog-history summary::before {
+  content: "▶";
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 0.7em;
+  transition: transform 0.15s;
+}
+.worklog-history details[open] summary::before {
+  transform: rotate(90deg);
+}
+.worklog-history .worklog-stat-label {
+  margin-top: 18px;
+  display: block;
+}
